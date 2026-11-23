@@ -22,7 +22,7 @@ def conectar():
         return None, None
 
 # -------------------------------------- #
-# -------- Funçã inserir tarefa -------- #
+# -------- Função inserir tarefa -------- #
 def inserir_tarefa(nome_tarefa,descricao, categoria, data_prazo, prioridade):
     conexao, cursor = conectar() # se conectar com BD
 
