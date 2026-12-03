@@ -1,13 +1,13 @@
 from datetime import date
 from flask import Flask, render_template, request, session, redirect, flash
 from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa,
-                      concluir_tarefa, alterar_tarefa, apagar_tarefa)
+                      concluir_tarefa, alterar_tarefa, apagar_tarefa, reabrir_tarefa)
 
 app = Flask(__name__)
 app.secret_key = "dssenai"
 
-ADMIN_EMAIL = "ventilador0409@gmail.com"
-ADMIN_SENHA = "vento0409"
+ADMIN_EMAIL = "estodolist@gmail.com"
+ADMIN_SENHA = "estodo"
 
 @app.route("/") # HomePage - Página Inicial
 def home():
@@ -20,24 +20,23 @@ def home():
 
 def validar_tarefa(nome, descricao, categoria, prazo, prioridade, prazo_atual=None):
     erros = []
-    if len(nome) < 5 or len (nome) > 30 or nome.isdigit():
-        erros.append("nome: de 5 a 30 caracteres, não só números.")
+
+    if len(nome) < 5 or len(nome) > 30 or nome.isdigit():
+        erros.append("Nome: deve ter de 5 a 30 caracteres e não pode conter apenas números.")
     if len(descricao) > 100:
         erros.append("Descrição: no máximo 100 caracteres.")
     if len(categoria) < 5 or len(categoria) > 30 or categoria.isdigit():
-        erros.append("Categoria: de 5 a 30 caracteres, não só números.")
+        erros.append("Categoria: deve ter de 5 a 30 caracteres e não pode conter apenas números.")
     if prioridade not in ("ALTA", "MEDIA", "BAIXA"):
         erros.append("Prioridade inválida.")
-        
-    #validar o prazo aqui
+
     try:
         data = date.fromisoformat(prazo)
-        if data < date.today() and prazo != prazo_atual:
+        if data < date.today() and data.isoformat() != prazo_atual:
             erros.append("Prazo: a data não pode ser no passado.")
-    except ValueError:
+    except (ValueError, TypeError):
         erros.append("Prazo: informe uma data válida.")
     return erros
-
 # -----------------------------------------------
 # Rota de login
 @app.route("/login", methods=["GET", "POST"])
@@ -172,6 +171,26 @@ def proteger_rotas():
         return redirect("/login")
 
 # ------------------------------------------------
+# Reabrir tarefa
+@app.route("/reabrir/<int:idtarefa>", methods=["POST"])
+def reabrir(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)
+
+    if tarefa is None:
+        flash("Tarefa não encontrada.")
+
+    elif tarefa["status"].strip().lower() not in ("concluída", "concluida"):
+        flash("Essa tarefa não está concluída.")
+
+    elif reabrir_tarefa(idtarefa):
+        flash("Tarefa reaberta com sucesso!")
+
+    else:
+        flash("Não foi possível reabrir a tarefa.")
+
+    return redirect("/")
+
+# ------------------------------------------------
+# Iniciar o servidor
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
-    # host="0,0,0,0" Habilita o IP Público
+    app.run(debug=True)
