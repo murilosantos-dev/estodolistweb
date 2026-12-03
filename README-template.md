@@ -120,26 +120,28 @@ Acesse `http://localhost:5000`. O login de teste está definido no início do `a
 ## Estrutura do projeto
 ```
 EsToDoList/
-├── app.py                 # Rotas do site (o "cérebro")
-├── database.py            # Funções que conversam com o banco (SQL)
-├── scriptbd.sql           # Cria o banco e a tabela
+├── app.py                    # Rotas do site (o "cérebro")
+├── database.py               # Funções que conversam com o banco (SQL)
+├── scriptbd.sql              # Cria o banco e a tabela
 ├── static/
-│   ├── style.css          # Estilos próprios
-│   └── img                # Imagens baixadas
+│   ├── style.css             # Estilos próprios
+│   └── img                   # Imagens baixadas
+│       └── erro404.jfif
+│
 ├── templates/
-│   ├── base.html          # Molde de todas as páginas
-│   ├── \_mensagens.html   # Mensagens (flash) de aviso
-│   ├── index.html         # Lista de tarefas
-│   ├── formulario.html    # Cadastrar e editar tarefa
+│   ├── base.html             # Molde de todas as páginas
+│   ├── \_mensagens.html      # Mensagens (flash) de aviso
+│   ├── index.html            # Lista de tarefas
+│   ├── formulario.html       # Cadastrar e editar tarefa
 │   ├── confirmar\_exclusao.html
 │   ├── erro404.html
 │   └── login.html
 │
 │── docs
-│   ├── formulario.png
-│   ├── lista.png
-│   ├── login.png
-│   └── tarefas.png
+│   ├── formulario.png        # print da pagina formulario
+│   ├── lista.png             # print da pagina lista
+│   ├── login.png             # print da pagina login
+│   └── tarefas.png           # print da pagina tarefas
 │
 └── README.md
 ```
